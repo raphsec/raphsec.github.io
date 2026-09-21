@@ -1357,7 +1357,41 @@
           View on GitHub →
         </a>
       </div>
+<div class="project-card">
+  <div class="project-number">PROJECT_09</div>
+  <div class="project-title">IOC / Threat Intel Checker</div>
+  <div class="project-desc">
+    Python CLI tool that checks an IP against AbuseIPDB and VirusTotal, correlating both sources into a single Clean/Malicious verdict.
+  </div>
+  <div class="lesson-learned"><strong>Lesson learned:</strong> Never trust a single threat feed — multi-source correlation is core to real SOC triage.</div>
 
+  <div class="gallery-label">// screenshots</div>
+  <div class="project-gallery">
+    <img src="https://raw.githubusercontent.com/raphsec/ioc-checker/main/screenshots/architecture-diagram.png">
+    <img src="https://raw.githubusercontent.com/raphsec/ioc-checker/main/screenshots/clean-result.png">
+    <img src="https://raw.githubusercontent.com/raphsec/ioc-checker/main/screenshots/malicious-result.png">
+  </div>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">API Integration</span>
+    <span class="project-tag">Threat Intelligence</span>
+    <span class="project-tag">SOC</span>
+    <span class="project-tag">Blue Team</span>
+  </div>
+
+  <div class="case-study" id="case-study-09" style="display:none; background: rgba(0,212,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Problem:</strong> SOC analysts must triage IPs quickly, but relying on one threat feed risks missing real threats or acting on false positives.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Approach:</strong> Built a Python CLI that queries AbuseIPDB and VirusTotal in parallel, then combines both results into one verdict based on a simple threshold rule.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Tools:</strong> Python, requests, python-dotenv, AbuseIPDB API, VirusTotal API.</p>
+    <p><strong style="color: var(--white);">Result:</strong> Correctly flagged a known Tor exit node as malicious (100% AbuseIPDB score, 11 VirusTotal detections) while confirming Google DNS as clean.</p>
+  </div>
+  <button onclick="toggleCaseStudy('case-study-09')" style="background:none; border:1px solid var(--border); color: var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:0.45rem 0.9rem; border-radius:6px; cursor:pointer; margin-bottom:1.5rem; width:fit-content;">View Case Study</button>
+
+  <a href="https://github.com/raphsec/ioc-checker" target="_blank" class="project-link">
+    View on GitHub →
+  </a>
+</div>
     </div>
   </section>
   <section id="learning">
