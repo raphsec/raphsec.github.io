@@ -978,7 +978,7 @@
       <span class="prompt">$</span><span id="typed-text"></span>
     </div>
     <p class="hero-desc">
-      <strong>Blue Team SOC Analyst (in training)</strong> building hands-on defensive security skills through real-world labs, threat detection projects, and continuous learning. Based in Nigeria. Documenting every step publicly.
+      <strong>Blue Team SOC Analyst</strong> focused on alert triage, threat detection and log analysis. I build and document hands-on projects, from Splunk investigations and Snort/Suricata IDS labs to AI-assisted SOC tools that enrich alerts with real threat data. Every project is public on GitHub.
     </p>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem;">
       <span style="color: var(--cyan);">●</span> Currently building: Security Onion SIEM home lab
@@ -996,7 +996,7 @@
         <div class="soc-metric-label">Splunk Workflow</div>
       </div>
       <div class="soc-metric">
-        <span class="soc-metric-num">8</span>
+        <span class="soc-metric-num">11</span>
         <div class="soc-metric-label">Labs Completed</div>
       </div>
       <div class="soc-metric">
@@ -1029,7 +1029,7 @@
       </div>
       <div class="about-stats">
         <div class="stat-card">
-          <span class="stat-num">2+</span>
+          <span class="stat-num">11</span>
           <div class="stat-label">Lab Projects Completed</div>
         </div>
         <div class="stat-card">
@@ -1392,6 +1392,84 @@
     View on GitHub →
   </a>
 </div>
+
+<div class="project-card">
+  <div class="project-number">PROJECT_10</div>
+  <div class="project-title">AI-Powered Phishing Email Detector</div>
+  <div class="project-desc">
+    Streamlit web app where you paste a suspicious email and get a Phishing or Legitimate verdict with reasons. Local Python rule checks look for urgent language, suspicious links and sender spoofing, then an AI model on Groq returns a structured JSON verdict. Runs 100% free, with the API key kept out of GitHub in a .env file.
+  </div>
+  <div class="lesson-learned"><strong>Lesson learned:</strong> An email is untrusted input. It can contain text that tries to give the AI instructions. Adding a prompt-injection test email, next to a phishing and a legitimate one, taught me to test a tool against attacks on the tool itself, not only against normal cases.</div>
+
+  <div class="gallery-label">// screenshots</div>
+  <div class="project-gallery">
+    <img src="https://raw.githubusercontent.com/raphsec/phishing-email-detector/main/docs/01-architecture.png" onclick="openLightbox(this.src)" alt="Architecture diagram">
+    <img src="https://raw.githubusercontent.com/raphsec/phishing-email-detector/main/docs/08-app-phishing-verdict.png" onclick="openLightbox(this.src)" alt="Phishing verdict">
+    <img src="https://raw.githubusercontent.com/raphsec/phishing-email-detector/main/docs/09-app-legitimate-verdict.png" onclick="openLightbox(this.src)" alt="Legitimate verdict">
+    <img src="https://raw.githubusercontent.com/raphsec/phishing-email-detector/main/docs/10-prompt-injection-test.png" onclick="openLightbox(this.src)" alt="Prompt injection test">
+  </div>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Streamlit</span>
+    <span class="project-tag">Groq API</span>
+    <span class="project-tag">Prompt Injection</span>
+    <span class="project-tag">Phishing Analysis</span>
+    <span class="project-tag">Blue Team</span>
+  </div>
+
+  <div class="case-study" id="case-study-10" style="display:none; background: rgba(0,212,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Problem:</strong> Reading suspicious emails one by one is slow, and an AI that reads attacker-written text can itself be manipulated by that text.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Approach:</strong> Built a Streamlit app that combines local rule checks (checks.py) with an AI verdict from Groq returned as JSON. The email is treated as untrusted data, and the API key lives only in .env.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Tools:</strong> Python, Streamlit, Groq API (openai/gpt-oss-20b), python-dotenv, Git and GitHub.</p>
+    <p><strong style="color: var(--white);">Result:</strong> Returns a Phishing or Legitimate verdict with reasons. Tested with a phishing email, a legitimate email and a prompt-injection email, with screenshots and a full README on GitHub.</p>
+  </div>
+  <button onclick="toggleCaseStudy('case-study-10')" style="background:none; border:1px solid var(--border); color: var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:0.45rem 0.9rem; border-radius:6px; cursor:pointer; margin-bottom:1.5rem; width:fit-content;">View Case Study</button>
+
+  <a href="https://github.com/raphsec/phishing-email-detector" target="_blank" class="project-link">
+    View on GitHub →
+  </a>
+</div>
+
+<div class="project-card">
+  <div class="project-number">PROJECT_11</div>
+  <div class="project-title">AI Vulnerability Explainer</div>
+  <div class="project-desc">
+    Type a CVE ID and get a Blue Team briefing: how urgent it is, who is affected, the fix, and what to look for in logs. Python pulls real data from NVD, CISA KEV and EPSS, fixed rules decide the priority, and an AI explains it using only those facts. Anything missing is reported as a data gap instead of guessed.
+  </div>
+  <div class="lesson-learned"><strong>Lesson learned:</strong> Testing found a real bug. For a brand-new CVE with no fix data, the AI invented mitigations that were not in the facts. I tightened the prompt so it says what it does not know, and kept the before and after screenshots as proof. The priority is decided by code, so the AI cannot change it.</div>
+
+  <div class="gallery-label">// screenshots</div>
+  <div class="project-gallery">
+    <img src="https://raw.githubusercontent.com/raphsec/ai-vulnerability-explainer/main/docs/01-architecture.png" onclick="openLightbox(this.src)" alt="Architecture diagram">
+    <img src="https://raw.githubusercontent.com/raphsec/ai-vulnerability-explainer/main/docs/06-app-log4shell.png" onclick="openLightbox(this.src)" alt="Log4Shell result">
+    <img src="https://raw.githubusercontent.com/raphsec/ai-vulnerability-explainer/main/docs/09-app-new-cve-after-fix.png" onclick="openLightbox(this.src)" alt="New CVE after the prompt fix">
+    <img src="https://raw.githubusercontent.com/raphsec/ai-vulnerability-explainer/main/docs/08-app-bad-input.png" onclick="openLightbox(this.src)" alt="Bad input rejected">
+  </div>
+
+  <div class="project-tags">
+    <span class="project-tag">Python</span>
+    <span class="project-tag">Streamlit</span>
+    <span class="project-tag">Groq API</span>
+    <span class="project-tag">NVD</span>
+    <span class="project-tag">CISA KEV</span>
+    <span class="project-tag">EPSS</span>
+    <span class="project-tag">Vulnerability Management</span>
+    <span class="project-tag">Blue Team</span>
+  </div>
+
+  <div class="case-study" id="case-study-11" style="display:none; background: rgba(0,212,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Problem:</strong> Analysts must decide quickly which CVEs to patch first, but the facts are spread across several sources, and an AI left alone can invent details.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Approach:</strong> Fetch facts from NVD, CISA KEV and EPSS, validate the CVE ID before any request, decide priority with fixed rules (Critical if on KEV), then let the AI explain only the provided facts.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Tools:</strong> Python, requests, Streamlit, Groq API (openai/gpt-oss-20b), NVD API 2.0, CISA KEV feed, FIRST EPSS API.</p>
+    <p><strong style="color: var(--white);">Result:</strong> Log4Shell (CVE-2021-44228) is correctly rated Critical (CVSS 10.0, on CISA KEV, EPSS 100%). A prompt bug found during testing was fixed, and bad input is rejected before any request is sent.</p>
+  </div>
+  <button onclick="toggleCaseStudy('case-study-11')" style="background:none; border:1px solid var(--border); color: var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:0.45rem 0.9rem; border-radius:6px; cursor:pointer; margin-bottom:1.5rem; width:fit-content;">View Case Study</button>
+
+  <a href="https://github.com/raphsec/ai-vulnerability-explainer" target="_blank" class="project-link">
+    View on GitHub →
+  </a>
+</div>
     </div>
   </section>
   <section id="learning">
@@ -1493,10 +1571,24 @@
       </div>
 
       <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date purple">OCTOBER 2026</div>
+        <div class="timeline-event">🤖 AI-Powered Phishing Email Detector</div>
+        <div class="timeline-detail">Built a Streamlit app that combines local rule checks with a Groq AI verdict to classify suspicious emails, and tested it against a prompt-injection email. Documented step by step and published on GitHub.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date purple">OCTOBER 2026</div>
+        <div class="timeline-event">🧬 AI Vulnerability Explainer</div>
+        <div class="timeline-detail">Built a tool that turns a CVE ID into a Blue Team briefing using real NVD, CISA KEV and EPSS data. Rules decide the priority and the AI only explains the facts. Found and fixed an AI bug during testing.</div>
+      </div>
+
+      <div class="timeline-item">
         <div class="timeline-dot active"></div>
         <div class="timeline-date">NOW → 2026</div>
-        <div class="timeline-event">⚡ 8 Projects Complete · Blue Team Roadmap Active</div>
-        <div class="timeline-detail">Completed 8 documented Blue Team lab projects covering Splunk, Snort, Suricata, Wireshark, Nmap, Docker, Phishing Analysis, and Firewall Log Analysis. Actively pursuing TryHackMe SOC Level 1 and building toward a full SOC Analyst role.</div>
+        <div class="timeline-event">⚡ 11 Projects Complete · Blue Team Roadmap Active</div>
+        <div class="timeline-detail">Completed 11 documented Blue Team projects covering Splunk, Snort, Suricata, Wireshark, Nmap, Docker, Phishing Analysis, Firewall Log Analysis, Threat Intel Checking, and two AI-powered SOC tools. Actively pursuing TryHackMe SOC Level 1 and building toward a full SOC Analyst role.</div>
       </div>
 
     </div>
@@ -1539,7 +1631,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <span>raphsec</span> · Built for the Blue Team · Nigeria 🇳🇬 · 2026
+    <span>raphsec</span> · Built for the Blue Team · 2026
   </footer>
 
   <!-- TYPED TEXT ANIMATION -->
