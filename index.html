@@ -996,7 +996,7 @@
         <div class="soc-metric-label">Splunk Workflow</div>
       </div>
       <div class="soc-metric">
-        <span class="soc-metric-num">11</span>
+        <span class="soc-metric-num">12</span>
         <div class="soc-metric-label">Labs Completed</div>
       </div>
       <div class="soc-metric">
@@ -1029,7 +1029,7 @@
       </div>
       <div class="about-stats">
         <div class="stat-card">
-          <span class="stat-num">11</span>
+          <span class="stat-num">12</span>
           <div class="stat-label">Lab Projects Completed</div>
         </div>
         <div class="stat-card">
@@ -1470,6 +1470,44 @@
     View on GitHub →
   </a>
 </div>
+
+<div class="project-card">
+  <div class="project-number">PROJECT_12</div>
+  <div class="project-title">SQL Injection Authentication Bypass — OWASP Juice Shop</div>
+  <div class="project-desc">
+    Set up OWASP Juice Shop, a deliberately vulnerable web app, in a Docker container on my own machine, then exploited a classic SQL injection authentication bypass on the login form to log in as the administrator with no valid credentials. Captured the exploit from both sides: the attacker's request in Chrome DevTools, and the defender's view in the container logs.
+  </div>
+  <div class="lesson-learned"><strong>Lesson learned:</strong> Checking the container logs after the exploit showed a real gap — Juice Shop logs startup events and challenge completions, but not individual authentication attempts or anomalous input. A properly monitored SOC environment needs every login attempt logged, with alerting on patterns like repeated quotes or comment markers in request bodies.</div>
+
+  <div class="gallery-label">// screenshots</div>
+  <div class="project-gallery">
+    <img src="https://raw.githubusercontent.com/raphsec/juice-shop-sqli-lab/main/screenshots/01-docker-ready.png" onclick="openLightbox(this.src)" alt="Docker container running">
+    <img src="https://raw.githubusercontent.com/raphsec/juice-shop-sqli-lab/main/screenshots/04-sqli-payload.png" onclick="openLightbox(this.src)" alt="SQL injection payload in login form">
+    <img src="https://raw.githubusercontent.com/raphsec/juice-shop-sqli-lab/main/screenshots/05-login-bypass-success.png" onclick="openLightbox(this.src)" alt="Successful admin login bypass">
+    <img src="https://raw.githubusercontent.com/raphsec/juice-shop-sqli-lab/main/screenshots/06-network-traffic-evidence.png" onclick="openLightbox(this.src)" alt="DevTools request payload evidence">
+  </div>
+
+  <div class="project-tags">
+    <span class="project-tag">Docker</span>
+    <span class="project-tag">SQL Injection</span>
+    <span class="project-tag">OWASP Juice Shop</span>
+    <span class="project-tag">Chrome DevTools</span>
+    <span class="project-tag">Log Analysis</span>
+    <span class="project-tag">Blue Team</span>
+  </div>
+
+  <div class="case-study" id="case-study-12" style="display:none; background: rgba(0,212,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--muted); line-height: 1.7;">
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Problem:</strong> SQL injection remains one of the most common real-world vulnerabilities, and understanding it from the attacker's side is what makes detecting and fixing it credible from the defender's side.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Approach:</strong> Ran OWASP Juice Shop in Docker, bound to 127.0.0.1 only. On the login form, submitted a crafted email value that closed the query string early, added an always-true condition, and commented out the password check — logging in as the administrator with no valid password. Captured the raw request in Chrome DevTools and reviewed the container logs afterward.</p>
+    <p style="margin-bottom:0.8rem;"><strong style="color: var(--white);">Tools:</strong> Docker, OWASP Juice Shop, Chrome DevTools (Network tab), Terminal.</p>
+    <p><strong style="color: var(--white);">Result:</strong> Bypassed authentication and logged in as admin, confirmed by Juice Shop's own challenge tracker. Fix: parameterized queries/prepared statements so user input is always treated as data, plus input validation and logging every authentication attempt so a SIEM rule can alert on suspicious patterns.</p>
+  </div>
+  <button onclick="toggleCaseStudy('case-study-12')" style="background:none; border:1px solid var(--border); color: var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:0.45rem 0.9rem; border-radius:6px; cursor:pointer; margin-bottom:1.5rem; width:fit-content;">View Case Study</button>
+
+  <a href="https://github.com/raphsec/juice-shop-sqli-lab" target="_blank" class="project-link">
+    View on GitHub →
+  </a>
+</div>
     </div>
   </section>
   <section id="learning">
@@ -1585,10 +1623,17 @@
       </div>
 
       <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date purple">NOVEMBER 2026</div>
+        <div class="timeline-event">💉 SQL Injection Authentication Bypass — Juice Shop</div>
+        <div class="timeline-detail">Set up OWASP Juice Shop in Docker and exploited a SQL injection authentication bypass on the login form, logging in as admin with no valid credentials. Captured the request in Chrome DevTools, reviewed the container logs, and documented a real logging gap alongside the fix.</div>
+      </div>
+
+      <div class="timeline-item">
         <div class="timeline-dot active"></div>
         <div class="timeline-date">NOW → 2026</div>
-        <div class="timeline-event">⚡ 11 Projects Complete · Blue Team Roadmap Active</div>
-        <div class="timeline-detail">Completed 11 documented Blue Team projects covering Splunk, Snort, Suricata, Wireshark, Nmap, Docker, Phishing Analysis, Firewall Log Analysis, Threat Intel Checking, and two AI-powered SOC tools. Actively pursuing TryHackMe SOC Level 1 and building toward a full SOC Analyst role.</div>
+        <div class="timeline-event">⚡ 12 Projects Complete · Blue Team Roadmap Active</div>
+        <div class="timeline-detail">Completed 12 documented Blue Team projects covering Splunk, Snort, Suricata, Wireshark, Nmap, Docker, Phishing Analysis, Firewall Log Analysis, Threat Intel Checking, SQL Injection, and two AI-powered SOC tools. Actively pursuing TryHackMe SOC Level 1 and building toward a full SOC Analyst role.</div>
       </div>
 
     </div>
